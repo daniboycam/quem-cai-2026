@@ -168,3 +168,90 @@ footer.site{display:flex;justify-content:space-between;gap:16px;padding:24px 48p
 }
 .sec-head .live{color:#fff}
 .card .pts small{text-transform:uppercase}
+
+/* ===== versão compacta + responsiva ===== */
+:root{--px:max(24px,calc((100vw - 1180px)/2))}
+header.site{padding:10px var(--px);gap:16px}
+.logo{font-size:24px}.comp{font-size:16px}
+nav a{font-size:17px;padding:5px 12px}
+.meta{font-size:13px;gap:12px}
+.hero{padding:28px var(--px) 24px;border-bottom-width:4px}
+.kicker{margin-bottom:16px}
+.kick-text{font-size:16px}p.kick-text{margin-bottom:12px}
+h1{font-size:clamp(38px,6.2vw,84px)}
+h1.h1-sm{font-size:clamp(34px,5.4vw,72px)}
+.hero-foot{margin-top:20px;padding-top:20px;gap:32px}
+.hero-foot p{font-size:16px;max-width:560px}
+.big .n{font-size:84px}.big .l{font-size:20px}
+.chance{padding:24px var(--px);gap:32px;grid-template-columns:260px 1fr}
+.chance h2,.sec-head h2{font-size:38px}
+.sec-head.small h2{font-size:26px}
+.bar{padding:5px 0}.pct{font-size:26px}
+.wrap{padding:32px var(--px) 24px}
+.two{padding-top:16px;padding-bottom:40px}
+.card{padding:16px 18px}
+.card .top{margin-bottom:12px}.card .top img{width:36px;height:36px}
+.card h3{font-size:24px}.pts-n{font-size:48px}.card .pts small{font-size:16px}
+.tr-row{padding:9px 14px}.pos-n,.tp{font-size:26px}
+.g{padding:9px 12px}.score{font-size:18px}
+.scen{margin-bottom:12px;grid-template-columns:210px repeat(3,minmax(0,1fr))}
+.who h3{font-size:24px}.who .pp{font-size:38px}
+.oc .hd b{font-size:18px}
+.tiebreak{padding:24px}.tiebreak h2{font-size:34px}.cn{font-size:44px}.crit b{font-size:26px}.crit li{padding:8px 14px}
+footer.site{padding:18px var(--px)}
+
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .two,.scen,.tiebreak{grid-template-columns:1fr}
+  .chance{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:700px){
+  :root{--px:14px}
+  header.site{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding-top:8px;padding-bottom:0}
+  .comp{display:none}
+  .logo{font-size:20px}
+  .meta{justify-content:flex-end}
+  .meta #updated{display:none}
+  .live b{font-size:12px}
+  nav{grid-column:1/-1;margin:0 -14px;width:auto;display:flex;background:var(--green-dark)}
+  nav a{flex:1;text-align:center;font-size:15px;padding:9px 4px}
+  .kicker{flex-wrap:wrap;gap:8px}.kick-text{font-size:14px}
+  .hero{padding-top:20px;padding-bottom:18px}
+  h1{font-size:clamp(30px,10vw,44px)}
+  h1.h1-sm{font-size:clamp(28px,9vw,40px)}
+  .hero-foot{grid-template-columns:auto auto;justify-content:start;gap:12px 28px;margin-top:14px;padding-top:14px}
+  .hero-foot p{grid-column:1/-1;font-size:15px}
+  .hero-foot.legend{grid-template-columns:1fr}
+  .big .n{font-size:56px}.big .l{font-size:16px}
+  .chance h2,.sec-head h2{font-size:28px}
+  .sec-head.small h2{font-size:22px}
+  .chance p{margin:6px 0 10px;font-size:13px}
+  .bar{grid-template-columns:20px 88px 1fr 58px;gap:8px}
+  .bar .nm{font-size:13px}.bar img{width:20px;height:20px}.bar .tr{height:10px}
+  .pct{font-size:20px}
+  .wrap{padding-top:24px}
+  .sec-head{margin-bottom:12px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card{padding:12px}.card .top{margin-bottom:8px}.card .top img{width:28px;height:28px}
+  .card .tag{font-size:11px;padding:2px 6px}
+  .card h3{font-size:19px}.pts-n{font-size:36px}.card .pts small{font-size:13px}.card .pos{font-size:12px}
+  .th,.tr-row{grid-template-columns:26px 22px 1fr 24px 24px 34px 36px;gap:0 6px;padding:8px 6px;font-size:13px}
+  .th{font-size:11px;letter-spacing:.04em}
+  .tr-row img{width:20px;height:20px}
+  .pos-n,.tp{font-size:20px}
+  .arrow{display:none}
+  .g{grid-template-columns:1fr 16px 54px 16px 1fr 36px;gap:5px;padding:8px 6px;font-size:12px}
+  .g img{width:16px;height:16px}.score{font-size:15px}.g .min{font-size:11px}
+  .scen{padding:10px;gap:8px}
+  .who{padding:4px}.who h3{font-size:22px}.who .pp{font-size:32px}
+  .oc{padding:10px 12px}.oc p{font-size:13px}
+  .tags .tag{font-size:12px}
+  .tiebreak{padding:16px;gap:20px}.tiebreak h2{font-size:26px}.yl{font-size:15px}
+  .tiebreak p{font-size:14px}.cn{font-size:34px}.cardbox>div{padding:12px}
+  .crit li{grid-template-columns:32px 1fr;font-size:14px;padding:7px 10px}.crit b{font-size:20px}
+  footer.site{flex-direction:column;gap:6px;font-size:11px}
+}
+@media (max-width:370px){
+  .cards{grid-template-columns:1fr}
+  .g .h,.g .a{font-size:11px}
+}
