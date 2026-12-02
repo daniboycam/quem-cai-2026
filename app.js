@@ -255,11 +255,11 @@ function remainingFraction(g) {
   return Math.max(0.01, (90 - Math.min(elapsed, 90)) / 90);
 }
 
-function chances(N = 20000) {
+function chances(N = 20000, fresh = false) {
   const dec = games.filter(isDecisive);
   const baseFight = FIGHT.map(id => base[id]);
   const count = Object.fromEntries(FIGHT.map(id => [id, 0]));
-  const rem = dec.map(remainingFraction);
+  const rem = dec.map(g => fresh ? 1 : remainingFraction(g));
   const S = strengths();
   const xg = dec.map(g => expectedGoals(g, S));
   for (let s = 0; s < N; s++) {
@@ -267,8 +267,8 @@ function chances(N = 20000) {
     for (const x of baseFight) t[x.id] = { ...x };
     let gm = null;
     dec.forEach((g, i) => {
-      const hs = (started(g) ? g.hs : 0) + (rem[i] ? poisson(xg[i][0] * rem[i]) : 0);
-      const as = (started(g) ? g.as : 0) + (rem[i] ? poisson(xg[i][1] * rem[i]) : 0);
+      const hs = (!fresh && started(g) ? g.hs : 0) + (rem[i] ? poisson(xg[i][0] * rem[i]) : 0);
+      const as = (!fresh && started(g) ? g.as : 0) + (rem[i] ? poisson(xg[i][1] * rem[i]) : 0);
       for (const id of [g.home, g.away]) {
         if (t[id] && base[id].gp < 38) { const [f, c] = scoreFor(id, g, hs, as); applyResult(t[id], f, c); }
       }
@@ -281,10 +281,28 @@ function chances(N = 20000) {
   return Object.fromEntries(FIGHT.map(id => [id, 100 * count[id] / N]));
 }
 
+/* Ancoragem na UFMG: no apito inicial o percentual parte exatamente do número da UFMG.
+   A diferença entre a UFMG e o nosso modelo (em log-odds) é aplicada com peso igual à
+   fração de tempo que ainda falta; no fim dos jogos sobra só o resultado real. */
+const logit = p => { const q = Math.min(Math.max(p / 100, 1e-5), 1 - 1e-5); return Math.log(q / (1 - q)); };
+const unlogit = x => 100 / (1 + Math.exp(-x));
+let preModel = null;
+function anchored(p) {
+  if (!preModel) preModel = chances(40000, true); // modelo antes do jogo (0 × 0, 90 min)
+  const dec = games.filter(isDecisive);
+  const w = dec.reduce((a, g) => a + remainingFraction(g), 0) / dec.length;
+  const out = {};
+  for (const id of FIGHT) {
+    if (p[id] <= 0 || p[id] >= 100) { out[id] = p[id]; continue; } // matematicamente decidido
+    out[id] = unlogit(logit(p[id]) + w * (logit(UFMG[id]) - logit(preModel[id])));
+  }
+  return out;
+}
+
 let lastChances = null;
 function currentChances() {
   if (noneStarted()) return { src: 'ufmg', p: UFMG };
-  if (!lastChances || Date.now() - lastChances.at > RECALC_MS - 200) lastChances = { at: Date.now(), p: chances() };
+  if (!lastChances || Date.now() - lastChances.at > RECALC_MS - 200) lastChances = { at: Date.now(), p: anchored(chances()) };
   return { src: 'live', p: lastChances.p };
 }
 
@@ -328,7 +346,7 @@ function render() {
   $('#chanceText').textContent = ch.src === 'ufmg'
     ? 'Antes da bola rolar: probabilidades da UFMG (Probabilidades no Futebol). Com os jogos em andamento, recalculamos a cada gol e a cada poucos segundos, partindo do placar atual e do tempo que falta.'
     : done ? 'Rodada encerrada: resultado final.'
-      : 'Ao vivo: 20 mil simulações do restante dos jogos, partindo do placar atual e do tempo que falta. Cada time tem força de ataque e defesa tirada dos gols da temporada, com mando de campo e efeito de expulsões. Recalcula a cada 5 segundos. Antes da rodada, usamos a UFMG.';
+      : 'Ao vivo: 20 mil simulações do restante dos jogos, partindo do placar atual e do tempo que falta. Cada time tem força de ataque e defesa tirada dos gols da temporada, com mando de campo e efeito de expulsões. Parte dos números da UFMG no apito inicial e recalcula a cada 5 segundos; no fim, vale só o resultado.';
   $('#chanceBadge').textContent = ch.src === 'ufmg' ? 'Ao vivo durante os jogos' : done ? 'Final' : 'Recalculando ao vivo';
   $('#chanceBadge').parentElement.classList.toggle('on', live);
   const byChance = FIGHT.slice().sort((a, b) => ch.p[b] - ch.p[a]);
