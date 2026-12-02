@@ -213,7 +213,38 @@ function liveTable() {
 }
 
 /* ---------- chance de cair (Monte Carlo / Poisson) ---------- */
-const LAMBDA_HOME = 1.35, LAMBDA_AWAY = 1.05; // gols por 90 min
+/* Modelo de gols (estilo Dixon-Coles simplificado / UFMG):
+   gols esperados = média da liga × ataque do time × defesa do adversário × mando.
+   Ataque e defesa vêm dos gols da temporada, puxados para a média (K jogos "fantasma")
+   para não exagerar diferenças. Expulsão: time com menos jogadores ataca menos e sofre mais. */
+const HOME_ADV = 1.13;   // ~ razão 1,28 entre gols do mandante e do visitante
+const SHRINK_K = 6;      // jogos fantasma na média da liga
+const RED_SELF = 0.72, RED_OPP = 1.22; // efeito por expulsão, no tempo que falta
+
+function strengths() {
+  const all = Object.values(base);
+  const gp = all.reduce((a, t) => a + t.gp, 0);
+  const mu = all.reduce((a, t) => a + t.gf, 0) / gp; // gols por time por jogo
+  const st = {};
+  for (const t of all) {
+    st[t.id] = {
+      att: (t.gf + SHRINK_K * mu) / (t.gp + SHRINK_K) / mu,
+      def: (t.ga + SHRINK_K * mu) / (t.gp + SHRINK_K) / mu
+    };
+  }
+  return { mu, st };
+}
+
+// gols esperados nos 90 minutos para mandante e visitante, considerando expulsões já ocorridas
+function expectedGoals(g, S) {
+  const h = S.st[g.home], a = S.st[g.away];
+  let lh = S.mu * h.att * a.def * HOME_ADV;
+  let la = S.mu * a.att * h.def / HOME_ADV;
+  const rh = (g.cards[g.home] || {}).r || 0, ra = (g.cards[g.away] || {}).r || 0;
+  lh *= Math.pow(RED_SELF, rh) * Math.pow(RED_OPP, ra);
+  la *= Math.pow(RED_SELF, ra) * Math.pow(RED_OPP, rh);
+  return [lh, la];
+}
 function poisson(l) { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L); return k - 1; }
 
 function remainingFraction(g) {
@@ -229,13 +260,15 @@ function chances(N = 20000) {
   const baseFight = FIGHT.map(id => base[id]);
   const count = Object.fromEntries(FIGHT.map(id => [id, 0]));
   const rem = dec.map(remainingFraction);
+  const S = strengths();
+  const xg = dec.map(g => expectedGoals(g, S));
   for (let s = 0; s < N; s++) {
     const t = {};
     for (const x of baseFight) t[x.id] = { ...x };
     let gm = null;
     dec.forEach((g, i) => {
-      const hs = (started(g) ? g.hs : 0) + (rem[i] ? poisson(LAMBDA_HOME * rem[i]) : 0);
-      const as = (started(g) ? g.as : 0) + (rem[i] ? poisson(LAMBDA_AWAY * rem[i]) : 0);
+      const hs = (started(g) ? g.hs : 0) + (rem[i] ? poisson(xg[i][0] * rem[i]) : 0);
+      const as = (started(g) ? g.as : 0) + (rem[i] ? poisson(xg[i][1] * rem[i]) : 0);
       for (const id of [g.home, g.away]) {
         if (t[id] && base[id].gp < 38) { const [f, c] = scoreFor(id, g, hs, as); applyResult(t[id], f, c); }
       }
@@ -295,7 +328,7 @@ function render() {
   $('#chanceText').textContent = ch.src === 'ufmg'
     ? 'Antes da bola rolar: probabilidades da UFMG (Probabilidades no Futebol). Com os jogos em andamento, recalculamos a cada gol e a cada poucos segundos, partindo do placar atual e do tempo que falta.'
     : done ? 'Rodada encerrada: resultado final.'
-      : 'Ao vivo: 20 mil simulações do restante dos jogos (modelo de Poisson), partindo do placar atual e do tempo que falta. Recalcula a cada 5 segundos. Antes da rodada, usamos a UFMG.';
+      : 'Ao vivo: 20 mil simulações do restante dos jogos, partindo do placar atual e do tempo que falta. Cada time tem força de ataque e defesa tirada dos gols da temporada, com mando de campo e efeito de expulsões. Recalcula a cada 5 segundos. Antes da rodada, usamos a UFMG.';
   $('#chanceBadge').textContent = ch.src === 'ufmg' ? 'Ao vivo durante os jogos' : done ? 'Final' : 'Recalculando ao vivo';
   $('#chanceBadge').parentElement.classList.toggle('on', live);
   const byChance = FIGHT.slice().sort((a, b) => ch.p[b] - ch.p[a]);

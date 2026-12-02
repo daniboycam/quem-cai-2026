@@ -170,34 +170,35 @@ footer.site{display:flex;justify-content:space-between;gap:16px;padding:24px 48p
 .card .pts small{text-transform:uppercase}
 
 /* ===== versão compacta + responsiva ===== */
-:root{--px:max(24px,calc((100vw - 1180px)/2))}
+:root{--px:max(24px,calc((100vw - 1080px)/2))}
+body{font-size:15px}
 header.site{padding:10px var(--px);gap:16px}
 .logo{font-size:24px}.comp{font-size:16px}
 nav a{font-size:17px;padding:5px 12px}
 .meta{font-size:13px;gap:12px}
-.hero{padding:28px var(--px) 24px;border-bottom-width:4px}
-.kicker{margin-bottom:16px}
+.hero{padding:20px var(--px) 18px;border-bottom-width:4px}
+.kicker{margin-bottom:10px}
 .kick-text{font-size:16px}p.kick-text{margin-bottom:12px}
-h1{font-size:clamp(38px,6.2vw,84px)}
-h1.h1-sm{font-size:clamp(34px,5.4vw,72px)}
-.hero-foot{margin-top:20px;padding-top:20px;gap:32px}
-.hero-foot p{font-size:16px;max-width:560px}
-.big .n{font-size:84px}.big .l{font-size:20px}
-.chance{padding:24px var(--px);gap:32px;grid-template-columns:260px 1fr}
-.chance h2,.sec-head h2{font-size:38px}
-.sec-head.small h2{font-size:26px}
-.bar{padding:5px 0}.pct{font-size:26px}
-.wrap{padding:32px var(--px) 24px}
+h1{font-size:clamp(34px,4.6vw,60px)}
+h1.h1-sm{font-size:clamp(30px,4.2vw,54px)}
+.hero-foot{margin-top:14px;padding-top:14px;gap:28px}
+.hero-foot p{font-size:15px;max-width:560px}
+.big .n{font-size:60px}.big .l{font-size:17px}
+.chance{padding:18px var(--px);gap:28px;grid-template-columns:240px 1fr}
+.chance h2,.sec-head h2{font-size:30px}
+.sec-head.small h2{font-size:22px}
+.bar{padding:3px 0}.bar .tr{height:10px}.pct{font-size:22px}
+.wrap{padding:24px var(--px) 16px}
 .two{padding-top:16px;padding-bottom:40px}
-.card{padding:16px 18px}
+.card{padding:12px 14px}
 .card .top{margin-bottom:12px}.card .top img{width:36px;height:36px}
-.card h3{font-size:24px}.pts-n{font-size:48px}.card .pts small{font-size:16px}
-.tr-row{padding:9px 14px}.pos-n,.tp{font-size:26px}
-.g{padding:9px 12px}.score{font-size:18px}
+.card h3{font-size:20px}.pts-n{font-size:38px}.card .pts small{font-size:14px}
+.tr-row{padding:6px 12px;font-size:14px}.pos-n,.tp{font-size:21px}.tr-row img{width:22px;height:22px}
+.g{padding:6px 10px;font-size:13px}.score{font-size:16px}
 .scen{margin-bottom:12px;grid-template-columns:210px repeat(3,minmax(0,1fr))}
-.who h3{font-size:24px}.who .pp{font-size:38px}
+.who h3{font-size:21px}.who .pp{font-size:32px}.oc p{font-size:12.5px}
 .oc .hd b{font-size:18px}
-.tiebreak{padding:24px}.tiebreak h2{font-size:34px}.cn{font-size:44px}.crit b{font-size:26px}.crit li{padding:8px 14px}
+.tiebreak{padding:20px}.tiebreak h2{font-size:28px}.cn{font-size:36px}.tiebreak p{font-size:14px}.crit b{font-size:26px}.crit li{padding:8px 14px}
 footer.site{padding:18px var(--px)}
 
 @media (max-width:1100px){
