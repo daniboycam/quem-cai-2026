@@ -166,3 +166,5 @@ footer.site{display:flex;justify-content:space-between;gap:16px;padding:24px 48p
   .chance h2,.sec-head h2{font-size:40px}
   .tiebreak h2{font-size:36px}
 }
+.sec-head .live{color:#fff}
+.card .pts small{text-transform:uppercase}
