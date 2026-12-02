@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem cai? · Brasileirão 2026 ao vivo</title>
+<meta name="description" content="Zona de rebaixamento do Brasileirão 2026 ao vivo: tabela, chance de cair e o que cada time precisa na última rodada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stripe"><span></span><span></span><span></span></div>
+<header class="site">
+  <div class="brand"><span class="logo">Quem cai?</span><span class="comp">Brasileirão Série A · 2026</span></div>
+  <nav>
+    <a href="#tabela" data-page="tabela">Tabela ao vivo</a>
+    <a href="#precisa" data-page="precisa">O que cada time precisa</a>
+  </nav>
+  <div class="meta"><span id="updated">Carregando dados…</span><span class="live" id="liveBadge"><i></i><b id="liveLabel">Bola rola às 21h30</b></span></div>
+</header>
+
+<main id="page-tabela" class="page">
+  <section class="hero">
+    <div class="kicker"><span class="tag tag-caindo" id="heroTag">Se acabasse agora</span><span class="kick-text" id="heroKick">Classificação oficial · jogos às 21h30</span></div>
+    <h1>Brasileirão 2026:<br><span class="red">quem cai hoje?</span></h1>
+    <div class="hero-foot">
+      <p id="heroText">Carregando…</p>
+      <div class="big"><span class="n red">2</span><span class="l">vagas na<br>Série B</span></div>
+      <div class="big"><span class="n green">5</span><span class="l">times<br>na briga</span></div>
+    </div>
+  </section>
+
+  <section class="chance">
+    <div>
+      <h2>Chance de cair</h2>
+      <p id="chanceText">Antes da bola rolar: probabilidades da UFMG (Probabilidades no Futebol). Com os jogos em andamento, recalculamos a cada gol e a cada minuto, partindo do placar atual.</p>
+      <span class="live"><i></i><b id="chanceBadge">Ao vivo durante os jogos</b></span>
+    </div>
+    <div id="chanceBars" class="bars"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><h2>A briga, jogo a jogo</h2><span>Pontos e posição atualizados ao vivo</span></div>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section class="wrap two">
+    <div>
+      <div class="sec-head small"><h2>Tabela ao vivo · posições 11 a 20</h2><span>Considera os placares em andamento</span></div>
+      <div class="table" id="table"></div>
+    </div>
+    <aside>
+      <div class="sec-head small"><h2>Jogos da rodada</h2><span class="live"><i></i><b id="gamesBadge">Todos às 21h30</b></span></div>
+      <div class="games" id="games"></div>
+      <p class="note">Faixa vermelha: jogos que mexem na zona de rebaixamento.</p>
+    </aside>
+  </section>
+</main>
+
+<main id="page-precisa" class="page" hidden>
+  <section class="hero">
+    <p class="kick-text">Última rodada · 2 vagas na Série B · 5 times na briga</p>
+    <h1 class="h1-sm">O que cada time<br>precisa para <span class="red">não cair</span></h1>
+    <div class="hero-foot legend">
+      <p>Simulamos todos os placares possíveis dos quatro jogos que decidem a queda. Remo e Chapecoense já estão rebaixados; as outras duas vagas saem de Corinthians, Mirassol, Botafogo, Internacional e Grêmio. Durante os jogos, destacamos o cenário que vale com o placar atual.</p>
+      <div class="tags"><span class="tag tag-salvo">Salvo</span><span class="tag tag-depende">Depende</span><span class="tag tag-caindo">Cai</span></div>
+    </div>
+  </section>
+  <section class="wrap" id="scenarios"></section>
+  <section class="wrap">
+    <div class="tiebreak">
+      <div>
+        <p class="yl">Grêmio × Mirassol pode empatar em tudo</p>
+        <h2>Vitória do Grêmio por 1 gol leva a decisão aos cartões</h2>
+        <p>Com qualquer vitória gremista por um gol (1 × 0, 2 × 1…), os dois terminam com 44 pontos, 11 vitórias, o mesmo saldo e os mesmos gols pró. No confronto direto, cada um venceu um jogo (o Mirassol fez 2 × 1 no primeiro turno), com saldo zero. Aí entram os cartões.</p>
+        <div class="cardbox">
+          <div><p class="cl">Cartões vermelhos</p><p class="cn" id="redTotal">10 × 10</p><p class="cs" id="redNote">Grêmio × Mirassol · empatados</p></div>
+          <div><p class="cl">Cartões amarelos</p><p class="cn yel" id="yelTotal">96 × 95</p><p class="cs" id="yelNote">Grêmio × Mirassol · vantagem do Mirassol</p></div>
+        </div>
+        <p class="small-p" id="cardText">Os totais já incluem os cartões do jogo de hoje, atualizados ao vivo. Se o Mirassol tomar mais vermelhos, ou dois amarelos a mais que o Grêmio no jogo, a vaga fica com o Grêmio. Com exatamente um amarelo a mais, vai a sorteio.</p>
+      </div>
+      <div>
+        <p class="yl">Critérios de desempate · art. 15 do regulamento</p>
+        <ol class="crit">
+          <li><b>1</b>Maior número de vitórias</li>
+          <li><b>2</b>Maior saldo de gols</li>
+          <li><b>3</b>Mais gols pró</li>
+          <li><b>4</b>Confronto direto: pontos e saldo nos dois jogos (só entre 2 clubes)</li>
+          <li class="hl"><b>5</b>Menos cartões vermelhos</li>
+          <li class="hl"><b>6</b>Menos cartões amarelos</li>
+          <li><b>7</b>Sorteio pela CBF</li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">Fontes: critérios do art. 15 do Regulamento Específico da Competição (CBF), conforme Trivela e Esportelândia; cartões antes da rodada e cenário de empate total segundo o Lance! (1/12/2026); classificação, placares e cartões ao vivo: ESPN. Chance de cair antes da rodada: UFMG (Probabilidades no Futebol); durante os jogos, modelo próprio (Poisson) a partir do placar e do tempo restante.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <span>Critérios: pontos, vitórias, saldo, gols pró, confronto direto, cartões vermelhos, cartões amarelos e sorteio.</span>
+  <span>Dados: ESPN · atualiza a cada 30 segundos</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
